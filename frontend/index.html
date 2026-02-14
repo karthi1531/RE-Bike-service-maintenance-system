@@ -166,6 +166,55 @@
         margin: 20px;
       }
     }
+
+    /* Forgot Password Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: #161616;
+      border: 1px solid #333;
+      margin: 10% auto;
+      padding: 30px;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .close-modal {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 20px;
+    }
+
+    .close-modal:hover {
+      color: #fff;
+    }
   </style>
 </head>
 
@@ -193,7 +242,7 @@
       </div>
 
       <div class="forgot">
-        <a href="#">Forgot password?</a>
+        <a href="javascript:void(0)" onclick="openForgotPassword()">Forgot password?</a>
       </div>
 
       <button class="btn" type="submit">Login</button>
@@ -236,6 +285,102 @@
 
 
 
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeForgotPassword()">&times;</span>
+        <div class="brand" style="font-size:24px; margin-bottom:20px;">
+          <i class="fas fa-key"></i> RESET PASSWORD
+        </div>
+        <p style="color:#b0b0b0; font-size:13px; margin-bottom:20px; text-align:center">
+          Enter your registered email to reset your password.
+        </p>
+        <form onsubmit="resetPassword(event)">
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="resetEmail" placeholder="Registered Email" required
+              style="width:100%; padding:14px 14px 14px 42px; border-radius:8px; border:1px solid #2a2a2a; background:#141414; color:#fff; outline:none;">
+          </div>
+          <div class="input-group" style="margin-top:15px">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="newPassword" placeholder="New Password" required minlength="4"
+              style="width:100%; padding:14px 14px 14px 42px; border-radius:8px; border:1px solid #2a2a2a; background:#141414; color:#fff; outline:none;">
+          </div>
+          <div class="input-group" style="margin-top:15px">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required minlength="4"
+              style="width:100%; padding:14px 14px 14px 42px; border-radius:8px; border:1px solid #2a2a2a; background:#141414; color:#fff; outline:none;">
+          </div>
+          <button class="btn" type="submit" style="margin-top:10px">Reset Password</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function openForgotPassword() {
+        document.getElementById("forgotPasswordModal").style.display = "block";
+      }
+
+      function closeForgotPassword() {
+        document.getElementById("forgotPasswordModal").style.display = "none";
+      }
+
+      // Close modal if clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("forgotPasswordModal");
+        if (event.target == modal) {
+          closeForgotPassword();
+        }
+      }
+
+      function resetPassword(e) {
+        e.preventDefault();
+
+        const email = document.getElementById("resetEmail").value;
+        const newPass = document.getElementById("newPassword").value;
+        const confirmPass = document.getElementById("confirmPassword").value;
+
+        // 1. Validate Password Match
+        if (newPass !== confirmPass) {
+          alert("Passwords do not match!");
+          return;
+        }
+
+        // 2. Check if user exists (via Bike Data persistence)
+        // Since logout clears 'user', we check if they have associated data
+        const bikeKey = `bikeData_${email}`;
+        const savedBike = localStorage.getItem(bikeKey);
+
+        // Also check if 'user' key happens to exist (logged in or persistent)
+        const storedUser = JSON.parse(localStorage.getItem("user"));
+        const isCurrentUser = storedUser && storedUser.email === email;
+
+        if (!savedBike && !isCurrentUser) {
+          alert("No account found with this email!");
+          return;
+        }
+
+        // 3. Update User Data
+        // If user exists, update password. If not (logged out), recreate user object.
+        // Note: We might lose 'name' if recreating, defaulting to "Rider" or keeping existing if available.
+
+        const userName = isCurrentUser ? storedUser.name : "Rider";
+        const userPhone = isCurrentUser ? storedUser.phone : ""; // Phone might be lost if logged out
+
+        const updatedUser = {
+          name: userName,
+          email: email,
+          password: newPass,
+          phone: userPhone
+        };
+
+        localStorage.setItem("user", JSON.stringify(updatedUser)); // Save new credentials
+
+        alert("Password reset successful! You can now login.");
+        closeForgotPassword();
+      }
+    </script>
 
 </body>
 
