@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>RE Service Hub | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1c1c1c, #0a0a0a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #161616, #0f0f0f);
+      padding: 40px 35px;
+      border-radius: 14px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      font-weight: 600;
+      color: #d4b15f;
+      margin-bottom: 25px;
+    }
+
+    .brand i {
+      font-size: 22px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #b0b0b0;
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      transform: translateY(-50%);
+      color: #9c9c9c;
+      font-size: 14px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 14px 14px 42px;
+      border-radius: 8px;
+      border: 1px solid #2a2a2a;
+      background: #141414;
+      color: #fff;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #d4b15f;
+    }
+
+    .input-group .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      left: auto;
+      transform: translateY(-50%);
+      color: #070606;
+      cursor: pointer;
+      font-size: 14px;
+      z-index: 2;
+    }
+
+    /* Hide default browser password toggle */
+    input::-ms-reveal,
+    input::-ms-clear {
+      display: none;
+    }
+
+    .forgot {
+      text-align: right;
+      margin-bottom: 25px;
+    }
+
+    .forgot a {
+      font-size: 13px;
+      color: #d4b15f;
+      text-decoration: none;
+    }
+
+    .forgot a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      background: #d4b15f;
+      color: #000;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #c7a44f;
+    }
+
+    .signup {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    .signup a {
+      color: #d4b15f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <div class="brand">
+      <i class="fas fa-wrench"></i>
+      RE SERVICE HUB
+    </div>
+
+    <h1>WELCOME BACK</h1>
+    <p class="subtitle">Sign in to keep every ride smoother</p>
+
+    <form onsubmit="login(event)">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Email Address" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Password" required>
+        <i class="fas fa-eye toggle-password" onclick="togglePassword(this)"></i>
+      </div>
+
+      <div class="forgot">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button class="btn" type="submit">Login</button>
+    </form>
+
+    <div class="signup">
+      Don't have an account?
+      <a href="register.html">Register</a>
+    </div>
+    <script>
+      function login(e) {
+        e.preventDefault();
+
+        const email = document.querySelector('input[type="email"]').value;
+        const password = document.querySelector('input[type="password"]').value;
+
+        const storedUser = JSON.parse(localStorage.getItem("user"));
+
+        if (storedUser && storedUser.email === email && storedUser.password === password) {
+          window.location.href = "dashboard.html";
+        } else {
+          alert("Invalid credentials! Please register if you haven't.");
+        }
+      }
+    </script>
+    <script>
+      function togglePassword(icon) {
+        const input = icon.previousElementSibling;
+        if (input.type === "password") {
+          input.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          input.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      }
+    </script>
+
+
+
+
+</body>
+
+</html>

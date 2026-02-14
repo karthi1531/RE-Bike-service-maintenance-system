@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | RE Service Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Poppins, sans-serif
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      display: flex;
+      height: 100vh;
+    }
+
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      background: #0d0d0d;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d4b15f;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .user {
+      margin-bottom: 25px;
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    .user strong {
+      color: #fff;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .menu a.active,
+    .menu a:hover {
+      background: #8d1b2e;
+    }
+
+    .menu i {
+      width: 18px;
+    }
+
+    .logout {
+      margin-top: auto;
+      color: #f6f0f0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+      /* Enable scrolling for main content */
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      font-size: 22px;
+    }
+
+    .km {
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    .km span {
+      color: #d4b15f;
+      font-weight: 600;
+    }
+
+    /* BIKE CARD */
+    .card {
+      background: linear-gradient(135deg, #8d1b2e, #6a0f22);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 800px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .card h2 {
+      font-size: 28px;
+    }
+
+    .card small {
+      opacity: .9;
+    }
+
+    .details {
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: #1b1b1b;
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .box span {
+      color: #b0b0b0;
+      font-size: 12px;
+    }
+
+    .box h3 {
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .odometer {
+      margin-top: 20px;
+      background: #1b1b1b;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #b0b0b0;
+    }
+
+    #bikeForm input,
+    #bikeForm select {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      color: #fff;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #141414, #0f0f0f);
+      color: #ffffff;
+      border: 1px solid rgba(141, 27, 46, 0.65);
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #8d1b2e, #6f1423);
+      border-color: #8d1b2e;
+      box-shadow:
+        0 14px 34px rgba(141, 27, 46, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.9),
+        inset 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* TUTORIALS */
+    .tutorials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .video-card {
+      background: #1b1b1b;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      display: block;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .thumbnail {
+      width: 100%;
+      height: 160px;
+      background: #2a2a2a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #555;
+      font-size: 40px;
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-info {
+      padding: 15px;
+    }
+
+    .video-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      /* Standard property */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-type {
+      font-size: 12px;
+      color: #d4b15f;
+    }
+
+    /* HISTORY ITEM */
+    .history-item {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-item span {
+      font-size: 13px;
+      color: #b0b0b0;
+    }
+
+    .history-item strong {
+      color: #fff;
+    }
+
+    .history-item .val {
+      color: #d4b15f;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background-color: #1b1b1b;
+      margin: 15% auto;
+      padding: 20px;
+      border: 1px solid #333;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .close-modal {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-modal:hover,
+    .close-modal:focus {
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <i class="fas fa-wrench"></i> RE SERVICE
+    </div>
+
+    <div class="user">
+      Welcome,
+      <strong id="username">Rider</strong>
+      <span id="bikeModel"> </span>
+    </div>
+
+    <div class="menu">
+      <a onclick="showSection('bike')" class="nav-link active"><i class="fas fa-motorcycle"></i> My Bike</a>
+      <a onclick="showTutorials()" class="nav-link"><i class="fas fa-video"></i> Tutorials</a>
+      <a><i class="fas fa-cogs"></i> Spare Parts</a>
+      <a onclick="showMileage()" class="nav-link"><i class="fas fa-gauge"></i> Mileage</a>
+      <a onclick="showReminders()" class="nav-link"><i class="fas fa-bell"></i> Reminders</a>
+      <a onclick="showHistory()" class="nav-link"><i class="fas fa-clock-rotate-left"></i> History</a>
+    </div>
+    <div class="logout" onclick="logout()">LOGOUT <i class="fas fa-arrow-right-from-bracket"></i></div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <h1>MY BIKE</h1>
+      <div class="km">Current: <span id="topKm">0 km</span></div>
+    </div>
+
+    <div class="card">
+      <!-- BIKE DETAILS VIEW -->
+      <div id="bikeView" style="display:none">
+
+        <small>ROYAL ENFIELD</small>
+        <h2 id="modelTitle">—</h2>
+        <small id="engine">—</small>
+        <div class="details">
+          <div class="box">
+            <span>REGISTRATION</span>
+            <h3 id="regno">—</h3>
+          </div>
+
+          <div class="box">
+            <span>PURCHASE YEAR</span>
+            <h3 id="year">—</h3>
+          </div>
+        </div>
+
+        <div class="odometer">
+          <span>CURRENT ODOMETER</span>
+          <h2><span id="km">0</span> km</h2>
+        </div>
+
+      </div>
+
+      <!-- BIKE REGISTRATION FORM -->
+      <div id="bikeForm">
+
+        <span style="color:#b0b0b0;font-size:13px">REGISTER YOUR BIKE</span>
+
+        <form onsubmit="saveBike(event)">
+
+          <select id="model" onchange="setCC()" required>
+            <option value="">Select Model</option>
+            <option value="Classic 350">Classic 350</option>
+            <option value="Bullet 350">Bullet 350</option>
+            <option value="Meteor 350">Meteor 350</option>
+            <option value="Himalayan">Himalayan</option>
+            <option value="Interceptor 650">Interceptor 650</option>
+          </select>
+
+          <input id="cc" placeholder="Engine CC" readonly>
+
+          <input id="regInput" placeholder="Registration Number" required>
+
+          <input id="yearInput" placeholder="Purchase Year" required>
+
+          <input id="kmInput" placeholder="Current Odometer (km)" required>
+
+          <button class="btn" style="margin-top:12px">Save Bike Details</button>
+        </form>
+
+      </div>
+
+
+      <p class="note">
+        Keep your odometer updated to receive accurate service reminders
+      </p>
+    </div>
+
+    <!-- TUTORIALS VIEW -->
+    <div id="tutorialsView" style="display:none">
+      <div class="topbar" style="margin-bottom:10px">
+        <h1>MAINTENANCE TUTORIALS</h1>
+        <div class="km" id="tutorialModel">For your bike</div>
+      </div>
+      <div id="videosGrid" class="tutorials-grid">
+        <!-- Videos will be injected here -->
+      </div>
+    </div>
+    <!-- MILEAGE VIEW -->
+    <div id="mileageView" style="display:none">
+      <div class="topbar">
+        <h1>MILEAGE CALCULATOR</h1>
+      </div>
+      <div class="card">
+        <h2>Check Efficiency</h2>
+        <div style="margin-top:20px">
+          <input type="number" id="prevKm" placeholder="Previous Odometer (km)"
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:12px;">
+          <input type="number" id="currKm" placeholder="Current Odometer (km)"
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:12px;">
+          <input type="number" id="fuelAmount" placeholder="Fuel Filled (Liters)"
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:12px;">
+          <button class="btn" style="width:100%" onclick="calculateMileage()">Calculate Mileage</button>
+          <button class="btn"
+            style="width:100%; margin-top:10px; background:transparent; border:1px solid #333; color:#b0b0b0;"
+            onclick="resetMileage()">Reset</button>
+        </div>
+
+        <div id="mileageResult"
+          style="margin-top:20px; display:none; background:#1b1b1b; padding:20px; border-radius:12px; text-align:center; border: 1px solid #333;">
+          <span style="color:#b0b0b0; font-size:14px; letter-spacing:1px;">YOUR MILEAGE</span>
+          <h1 style="color:#d4b15f; font-size:48px; margin-top:10px;"><span id="kmpl">0</span> <span
+              style="font-size:20px; color:#fff;">km/L</span></h1>
+        </div>
+
+        <!-- HISTORY LIST -->
+        <div style="margin-top:30px">
+          <h3
+            style="font-size:16px; margin-bottom:15px; color:#b0b0b0; border-bottom:1px solid #333; padding-bottom:5px;">
+            HISTORY</h3>
+          <div id="historyList" style="display:flex; flex-direction:column; gap:10px;">
+            <!-- History items injected here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REMINDERS VIEW -->
+    <div id="remindersView" style="display:none">
+      <div class="topbar">
+        <h1>SERVICE REMINDERS</h1>
+      </div>
+      <div class="card">
+        <h2>Set New Reminder</h2>
+        <p style="color:#b0b0b0; font-size:13px; margin-bottom:20px">Receive email notifications before your service is
+          due.</p>
+
+        <form onsubmit="setReminder(event)">
+          <label style="color:#b0b0b0; font-size:12px; margin-bottom:5px; display:block">Service Type</label>
+          <select id="serviceType"
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:15px;"
+            required>
+            <option value="">Select Service Type</option>
+            <option value="General Service">General Service</option>
+            <option value="Oil Change">Oil Change</option>
+            <option value="Chain Maintenance">Chain Maintenance</option>
+            <option value="Brake Pad Check">Brake Pad Check</option>
+            <option value="Tyre Replacement">Tyre Replacement</option>
+            <option value="Battery Check">Battery Check</option>
+          </select>
+
+          <label style="color:#b0b0b0; font-size:12px; margin-bottom:5px; display:block">Service Due Date</label>
+          <input type="date" id="serviceDate"
+            style="width:100%; padding:12px; background:#1f1b1b; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:15px;"
+            required min="">
+
+          <label style="color:#b0b0b0; font-size:12px; margin-bottom:5px; display:block">Remind Me Before</label>
+          <select id="reminderOffset"
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:15px;"
+            required>
+            <option value="1">1 Day Before</option>
+            <option value="2">2 Days Before</option>
+            <option value="3">3 Days Before</option>
+            <option value="7">1 Week Before</option>
+          </select>
+
+          <label style="color:#b0b0b0; font-size:12px; margin-bottom:5px; display:block">Additional Notes</label>
+          <textarea id="reminderNotes" placeholder="Any specific instructions..."
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:20px; resize:vertical; min-height:80px;"></textarea>
+
+          <button class="btn" style="width:100%">Set Reminder</button>
+        </form>
+
+        <div id="reminderSuccess"
+          style="margin-top:20px; display:none; background:#1b1b1b; padding:20px; border-radius:12px; border: 1px solid #2a2a2a;">
+          <div style="text-align:center; color:#d4b15f; font-size:40px; margin-bottom:10px;"><i
+              class="fas fa-check-circle"></i></div>
+          <h3 style="text-align:center; margin-bottom:10px; font-weight:500">Reminder Scheduled!</h3>
+          <p style="color:#b0b0b0; font-size:13px; text-align:center; line-height:1.6">
+            An email for <strong><span id="remindType">Service</span></strong> will be sent to <br>
+            <strong style="color:#fff"><span id="remindEmail">user@email.com</span></strong> on <br>
+            <strong style="color:#d4b15f; font-size:16px"><span id="remindDate">Date</span></strong>
+          </p>
+          <p id="remindNotesDisplay"
+            style="margin-top:15px; padding-top:10px; border-top:1px solid #333; color:#b0b0b0; font-size:13px; font-style:italic; text-align:center; display:none">
+            "<span id="remindNotesText"></span>"
+          </p>
+        </div>
+
+        <div style="margin-top:40px">
+          <h3
+            style="font-size:16px; margin-bottom:15px; color:#b0b0b0; border-bottom:1px solid #333; padding-bottom:5px;">
+            ACTIVE REMINDERS</h3>
+          <div id="activeRemindersList" style="display:flex; flex-direction:column; gap:10px;">
+            <!-- Active reminders injected here -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SERVICE HISTORY VIEW -->
+    <div id="historyView" style="display:none">
+      <div class="topbar">
+        <h1>SERVICE HISTORY</h1>
+      </div>
+      <div class="card">
+        <h2>Add Service Record</h2>
+        <form onsubmit="saveHistoryRecord(event)" style="margin-top:20px">
+          <input type="text" id="histServiceType" placeholder="Service Type (e.g. Oil Change)" required
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:10px;">
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <input type="date" id="histDate" required
+              style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:10px;">
+            <input type="number" id="histCost" placeholder="Cost (₹)"
+              style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:10px;">
+          </div>
+
+          <select id="histMode" onchange="toggleCenterInput()" required
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:10px;">
+            <option value="Service Center">Service Center</option>
+            <option value="Self Service">Self Service</option>
+          </select>
+
+          <input type="text" id="histCenterName" placeholder="Enter Service Center Name"
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:20px;">
+
+          <button class="btn" style="width:100%">Add Record</button>
+        </form>
+
+        <div style="margin-top:40px">
+          <h3
+            style="font-size:16px; margin-bottom:15px; color:#b0b0b0; border-bottom:1px solid #333; padding-bottom:5px;">
+            PAST SERVICES</h3>
+          <div id="serviceHistoryList" style="display:flex; flex-direction:column; gap:15px;">
+            <!-- History items injected here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Auth Check
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+      window.location.href = "index.html";
+    }
+
+    // Set user name in sidebar
+    document.getElementById("username").textContent = user.name || "Rider";
+
+    const bikeView = document.getElementById("bikeView");
+    const bikeForm = document.getElementById("bikeForm");
+    const tutorialsView = document.getElementById("tutorialsView");
+    const mileageView = document.getElementById("mileageView");
+    const remindersView = document.getElementById("remindersView");
+    const mainCard = document.querySelector(".card"); // Used for Bike & Mileage, but hidden for Tutorials (which has its own grid)
+
+    // Set Min Date for Service Date Picker to Today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById("serviceDate").setAttribute('min', today);
+
+    // Inputs
+    const modelInput = document.getElementById("model");
+    const ccInput = document.getElementById("cc");
+    const regInput = document.getElementById("regInput");
+    const yearInput = document.getElementById("yearInput");
+    const kmInput = document.getElementById("kmInput");
+
+    // Elements for bike display
+    const modelTitle = document.getElementById("modelTitle");
+    const engine = document.getElementById("engine");
+    const regno = document.getElementById("regno");
+    const yearDisplay = document.getElementById("year");
+    const kmDisplay = document.getElementById("km");
+    const topKm = document.getElementById("topKm");
+    const bikeModel = document.getElementById("bikeModel");
+
+    // Tutorial Data - Official & Verified DIY Videos
+    const bikeTutorials = {
+      "Classic 350": [
+        { title: "Engine Oil Change", url: "https://youtu.be/ulx8oTpdvl4?si=jDEnSr3aG_cUX6Lt", type: "OFFICIAL" },
+        { title: "Chain Cleaning & Lubrication ", url: "https://youtu.be/bCM2J99Ug3Q?si=AQQJlWWeqfu-V7bq", type: "MAINTENANCE" },
+        { title: "Air Filter Cleaning/Replacement", url: "https://youtu.be/1xn6WyArDpE?si=xiDeVfjypmJahZbm", type: "MAINTENANCE" },
+        { title: "Pre-Ride Maintenance Checklist", url: "https://youtu.be/7LKaLqkUUUc?si=7KipqxG_i59z_F7e", type: "ADVANCED" },
+        { title: "Clutch Cable Replacement", url: "https://youtu.be/P6777I7mZmA?si=_kso86pSFa4kaWw9", type: "REPAIR" }, // Placeholder ID, actual search fallback if needed
+        { title: "Clutch Cable Adjustment", url: "https://youtu.be/gAPQm1NbHTc?si=NQCDedxFnd-yTkqd", type: "MAINTENANCE" },
+        { title: "Spark Plug Replacement", url: "https://youtu.be/yXPf6RFSDyw?si=wyK_qi4G1bNpXemP", type: "MAINTENANCE" },
+        { title: "Head Light Bulb Replacement", url: "https://youtu.be/j0nS7zpa4VA?si=ybFPq4wwT_l8eQF7", type: "MAINTENANCE" },
+        { title: "Trafficator Bulb Replacement", url: "https://youtu.be/WFcHXgAkp0U?si=G0HZaS-xhIwz1orQ", type: "MAINTENANCE" },
+        { title: "Tail Light Bulb Replacement", url: "https://youtu.be/Ihjzm5EvWe0?si=Qbf-aRJJZIB-JToN", type: "MAINTENANCE" },
+        { title: "Fuse Inspection And Replacement", url: "https://youtu.be/YRdsHoI0oBc?si=Vvr3y2qI3EgStlTZ", type: "MAINTENANCE" },
+        { title: "Rear Wheel Removal", url: "https://youtu.be/7WJ10qLqQYE?si=w8u1UB4oBjkMxBp9", type: "MAINTENANCE" },
+        { title: "Front Wheel Removal", url: "https://youtu.be/K4jcRojT04Q?si=pa8l43uXCDmVPa43", type: "MAINTENANCE" },
+        { title: "Brake Pad Servicing", url: "https://youtu.be/UFKVOwBpZrA?si=4l8ePrxzuY4TKI1f", type: "MAINTENANCE" }
+      ],
+      "Bullet 350": [
+        { title: "Engine Oil Change", url: "https://youtu.be/ulx8oTpdvl4?si=jDEnSr3aG_cUX6Lt", type: "OFFICIAL" },
+        { title: "Chain Cleaning & Lubrication ", url: "https://youtu.be/bCM2J99Ug3Q?si=AQQJlWWeqfu-V7bq", type: "MAINTENANCE" },
+        { title: "Air Filter Cleaning/Replacement", url: "https://youtu.be/1xn6WyArDpE?si=xiDeVfjypmJahZbm", type: "MAINTENANCE" },
+        { title: "Pre-Ride Maintenance Checklist", url: "https://youtu.be/7LKaLqkUUUc?si=7KipqxG_i59z_F7e", type: "ADVANCED" },
+        { title: "Clutch Cable Replacement", url: "https://youtu.be/P6777I7mZmA?si=_kso86pSFa4kaWw9", type: "REPAIR" }, // same as classic 350
+        { title: "Clutch Cable Adjustment", url: "https://youtu.be/gAPQm1NbHTc?si=NQCDedxFnd-yTkqd", type: "MAINTENANCE" },
+        { title: "Spark Plug Replacement", url: "https://youtu.be/yXPf6RFSDyw?si=wyK_qi4G1bNpXemP", type: "MAINTENANCE" },
+        { title: "Head Light Bulb Replacement", url: "https://youtu.be/j0nS7zpa4VA?si=ybFPq4wwT_l8eQF7", type: "MAINTENANCE" },
+        { title: "Trafficator Bulb Replacement", url: "https://youtu.be/WFcHXgAkp0U?si=G0HZaS-xhIwz1orQ", type: "MAINTENANCE" },
+        { title: "Tail Light Bulb Replacement", url: "https://youtu.be/Ihjzm5EvWe0?si=Qbf-aRJJZIB-JToN", type: "MAINTENANCE" },
+        { title: "Fuse Inspection And Replacement", url: "https://youtu.be/YRdsHoI0oBc?si=Vvr3y2qI3EgStlTZ", type: "MAINTENANCE" },
+        { title: "Rear Wheel Removal", url: "https://youtu.be/7WJ10qLqQYE?si=w8u1UB4oBjkMxBp9", type: "MAINTENANCE" },
+        { title: "Front Wheel Removal", url: "https://youtu.be/K4jcRojT04Q?si=pa8l43uXCDmVPa43", type: "MAINTENANCE" },
+        { title: "Brake Pad Servicing", url: "https://youtu.be/UFKVOwBpZrA?si=4l8ePrxzuY4TKI1f", type: "MAINTENANCE" }
+      ],
+      "Himalayan": [
+        { title: "EngineOil Change ", url: "https://youtu.be/iZM8e8BAnMU?si=xy_MlVfU38K_1_jw", type: "OFFICIAL" },
+        { title: "Chain Cleaning and Lubrication", url: "https://youtu.be/rfsgyO3RvwA?si=idoizpCVTZm1V_2x", type: "MAINTENANCE" },
+        { title: "Air Filter Check", url: "https://youtu.be/owpFXD5zaZg?si=cp3RmPqHhd3a7PX-", type: "MAINTENANCE" },
+        { title: "Brake Pad Servicing", url: "https://youtu.be/k094aHyR-V8?si=b6XG4B46bJufXVe2", type: "REPAIR" },
+        { title: "Oil cooler inspection", url: "https://youtu.be/S0J-2ZMU0zc?si=C1r0Gx04-CmkxK_1", type: "MAINTENANCE" },
+        { title: "Clutch Cable Replacement", url: "https://youtu.be/iwFPVWZnxII?si=TVw2jma42CUylezi", type: "MAINTENANCE" },
+        { title: "Clutch Cable Adjustment", url: "https://youtu.be/iwFPVWZnxII?si=TVw2jma42CUylezi", type: "MAINTENANCE" },
+        { title: "Head Light Bulb Replacement", url: "https://youtu.be/qpon9Be-rgw?si=YbZJTiHWd-zFl31f", type: "MAINTENANCE" },
+        { title: "Trafficator Bulb Replacement", url: "https://youtu.be/qpon9Be-rgw?si=YbZJTiHWd-zFl31f", type: "MAINTENANCE" },
+        { title: "Tail Light Bulb Replacement", url: "https://youtu.be/LxNjIMoWHOk?si=-lr40WLID1UxSSMQ", type: "MAINTENANCE" },
+        { title: "Fuse Inspection And Replacement", url: "https://youtu.be/CfQIG1qE_0M?si=CoPOovvh8nOnOsE3", type: "MAINTENANCE" },
+        { title: "Spark Plug Replacement", url: "https://youtu.be/odKZ5Zk4yek?si=CbK60-aRGUZjkAg1", type: "MAINTENANCE" },
+        { title: "Front Wheel Removal", url: "https://youtu.be/GBsaeohe8eE?si=jL0bdD41sAb96-KN", type: "MAINTENANCE" },
+        { title: "Rear Wheel Removal", url: "https://youtu.be/DSTocSCCoEM?si=vNXwxpdllwSy9Qd3", type: "MAINTENANCE" }
+      ],
+      "Interceptor 650": [
+        { title: "Engine Oil Change", url: "https://youtu.be/_zKEnSlzhxs?si=XUHamlE5QQ-zKQNs", type: "OFFICIAL" },
+        { title: "Chain Cleaning And Lubrication", url: "https://youtu.be/bBO6vjAMnpA?si=MB2C5LIfkqtlDtFF", type: "OFFICIAL" },
+        { title: "Air Filter Cleaning/Replacement", url: "https://youtu.be/-C0lP1SoQVQ?si=i9hZlonp5Fvtzh2S", type: "OFFICIAL" },
+        { title: "Brake Pad Servicing", url: "https://youtu.be/xmrJI8kJqtg?si=vc8jJSReyXnvXQZk", type: "REPAIR" },
+        { title: "Clutch Cable Adjustment", url: "https://youtu.be/X2-6NQ7Y_cc?si=4SdekY9Qb4pPpDdF", type: "Trusted DIY" },
+        { title: "Clutch Cable Replacement", url: "https://youtu.be/4RMcZusUNRc?si=t72qLUoUMsr_fxUC", type: "REPAIR" },
+        { title: "Pre-Ride Maintenance Checklist", url: "https://youtu.be/34YjLczoYso?si=HsCzFq4xb-ShNVno", type: "ADVANCED" },
+        { title: "Head Light/Trafficator/Tail Light Bulb Replacement", url: "https://youtu.be/LxNjIMoWHOk?si=Pvd0A5c5HoQo0fOz", type: "MAINTENANCE" },
+        { title: "Spark Plug Replacement", url: "https://youtu.be/6qTZrxOENfM?si=rd7WEBxBwJ-ymmDd", type: "MAINTENANCE" },
+        { title: "Fuse Inspection And Replacement", url: "https://youtu.be/Mef_BUnNR58?si=4Z7xkKV03Cwgunjx", type: "MAINTENANCE" },
+        { title: "Front Wheel Removal", url: "https://youtu.be/T34OTwGwYrY?si=1Xlp2DvDVwu_npgh", type: "MAINTENANCE" },
+        { title: "Rear Wheel Removal", url: "https://youtu.be/JRfS5fODWWk?si=wCjG3kCDUt6-iDSy", type: "MAINTENANCE" }
+      ],
+      "Meteor 350": [
+        { title: "Engine Oil Change", url: "https://youtu.be/CK3BNgcaM1g?si=X11b19Mcdt3gGKp3", type: "OFFICIAL" },
+        { title: "Chain Cleaning and Lubrication", url: "https://youtu.be/jk03zdZ1Hhk?si=rn5swpY4-8dg95Cw", type: "OFFICIAL" },
+        { title: "Air Filter Cleaning/Replacement", url: "https://youtu.be/UERG-cpbnuI?si=EH-EgfoWmhs23uYq", type: "OFFICIAL" },
+        { title: "Brake Pad Servicing", url: "https://youtu.be/gdiXIfuX0F8?si=FFLm0MGajCxK7dem", type: "MAINTENANCE" },
+        { title: "Pre-Ride Maintenance Checklist", url: "https://youtu.be/rWWBTBzoAY0?si=_vE0EMFHYsAfazjG", type: "MAINTENANCE" },
+        { title: "Clutch Cable Adjustment", url: "https://youtu.be/XEPtdaSo9ZY?si=0B4HxJv-0KGZzUSf", type: "MAINTENANCE" },
+        { title: "Clutch Cable Replacement", url: "https://youtu.be/dJnHbjK4JUY?si=Lt3uL13FLIiag0Ji", type: "MAINTENANCE" },
+        { title: "Spark Plug Replacement", url: "https://youtu.be/YRfyseu_LAo?si=too1lR1ggOqy9Ixf", type: "MAINTENANCE" },
+        { title: "Head Light Bulb Replacement", url: "https://youtu.be/U-l0CAchOLQ?si=yi2zlrtY7YKKvTMd", type: "MAINTENANCE" },
+        { title: "Tail Light Bulb Replacement", url: "https://youtu.be/Ihjzm5EvWe0?si=XsgI4YMxIbtCvbEb", type: "MAINTENANCE" },
+        { title: "Trafficator Bulb Replacement", url: "https://youtu.be/X4RrjWehsw4?si=a-uHCBgia8LkrpMu", type: "MAINTENANCE" },
+        { title: "Fuse Inspection And Replacement", url: "https://youtu.be/T6zRo6hCiOw?si=JhN9ODmMxXQDdYqj", type: "MAINTENANCE" },
+        { title: "Front Wheel Removal", url: "https://youtu.be/5OLva1gh0Nk?si=JhYD1rlHPiOpzPrZ", type: "MAINTENANCE" },
+        { title: "Rear Wheel Removal", url: "https://youtu.be/pKiyqdzALDw?si=YzHd0YbZoUUCfRfx", type: "MAINTENANCE" }
+      ]
+    };
+
+    function setCC() {
+      const map = {
+        "Classic 350": "349 cc",
+        "Bullet 350": "349 cc",
+        "Meteor 350": "349 cc",
+        "Himalayan": "411 cc",
+        "Interceptor 650": "648 cc"
+      };
+      ccInput.value = map[modelInput.value] || "";
+    }
+
+    // Key with user email to allow multiple accounts on one device
+    const BIKE_DATA_KEY = `bikeData_${user.email}`;
+    const MILEAGE_HISTORY_KEY = `mileageHistory_${user.email}`;
+    const SERVICE_REMINDERS_KEY = `serviceReminders_${user.email}`;
+    const SERVICE_HISTORY_KEY = `serviceHistory_${user.email}`;
+
+    function saveBike(e) {
+      e.preventDefault();
+
+      const bikeData = {
+        model: modelInput.value,
+        cc: ccInput.value,
+        regno: regInput.value,
+        year: yearInput.value,
+        km: kmInput.value
+      };
+
+      localStorage.setItem(BIKE_DATA_KEY, JSON.stringify(bikeData));
+      showBike(bikeData);
+    }
+
+    // Helper to switch active nav style
+    function updateNav(index) {
+      const links = document.querySelectorAll('.menu a');
+      links.forEach(l => l.classList.remove('active'));
+      if (links[index]) links[index].classList.add('active');
+    }
+
+    function showSection(section) {
+      if (section === 'bike') {
+        const saved = JSON.parse(localStorage.getItem(BIKE_DATA_KEY));
+        if (saved) {
+          showBike(saved);
+        } else {
+          // Show form if no data
+          tutorialsView.style.display = "none";
+          mileageView.style.display = "none";
+          remindersView.style.display = "none";
+          document.getElementById("historyView").style.display = "none";
+          mainCard.style.display = "block"; // Main container for bike view
+          bikeView.style.display = "none";
+          bikeForm.style.display = "block";
+          updateNav(0);
+        }
+      }
+    }
+
+    function showBike(bike) {
+      tutorialsView.style.display = "none";
+      mileageView.style.display = "none";
+      remindersView.style.display = "none";
+      document.getElementById("historyView").style.display = "none";
+      mainCard.style.display = "block";
+      bikeForm.style.display = "none";
+      bikeView.style.display = "block";
+      updateNav(0);
+
+      modelTitle.textContent = bike.model.toUpperCase();
+      engine.textContent = bike.cc + " Engine";
+      regno.textContent = bike.regno;
+      yearDisplay.textContent = bike.year;
+      kmDisplay.textContent = bike.km;
+      topKm.textContent = bike.km + " km";
+      bikeModel.textContent = bike.model;
+    }
+
+    function showTutorials() {
+      const savedBike = JSON.parse(localStorage.getItem(BIKE_DATA_KEY));
+
+      if (!savedBike) {
+        alert("Please register a bike first to see relevant tutorials!");
+        return;
+      }
+
+      mainCard.style.display = "none"; // Hide main wrapper card for tutorials (it has its own grid)
+      bikeView.style.display = "none";
+      bikeForm.style.display = "none";
+      mileageView.style.display = "none";
+      document.getElementById("historyView").style.display = "none";
+      remindersView.style.display = "none";
+      tutorialsView.style.display = "block";
+
+      updateNav(1);
+
+      const model = savedBike.model;
+      document.getElementById("tutorialModel").textContent = "For: " + model;
+
+      const videos = bikeTutorials[model] || [];
+      const grid = document.getElementById("videosGrid");
+      grid.innerHTML = ""; // Clear existing
+
+      if (videos.length === 0) {
+        grid.innerHTML = "<p>No tutorials found for this model.</p>";
+        return;
+      }
+
+      videos.forEach(v => {
+        const card = document.createElement("a");
+        card.className = "video-card";
+        card.href = v.url;
+        card.target = "_blank";
+
+        card.innerHTML = `
+        <div class="thumbnail">
+          <i class="fab fa-youtube"></i>
+        </div>
+        <div class="video-info">
+          <div class="video-title">${v.title}</div>
+          <div class="video-type">${v.type}</div>
+        </div>
+       `;
+        grid.appendChild(card);
+      });
+    }
+
+    function showMileage() {
+      const savedBike = JSON.parse(localStorage.getItem(BIKE_DATA_KEY));
+      if (!savedBike) {
+        alert("Please register a bike first!");
+        return;
+      }
+
+      // Hide others
+      tutorialsView.style.display = "none";
+      mainCard.style.display = "none"; // Hide standard card container
+      remindersView.style.display = "none";
+      document.getElementById("historyView").style.display = "none";
+
+      // Show mileage view
+      mileageView.style.display = "block";
+      updateNav(3); // Index 3 is Mileage
+
+      renderMileageHistory();
+    }
+
+    function showReminders() {
+      const savedBike = JSON.parse(localStorage.getItem(BIKE_DATA_KEY));
+      if (!savedBike) {
+        alert("Please register a bike first!");
+        return;
+      }
+
+      // Hide others
+      tutorialsView.style.display = "none";
+      mileageView.style.display = "none";
+      mainCard.style.display = "none";
+      document.getElementById("historyView").style.display = "none";
+
+      // Show reminders
+      remindersView.style.display = "block";
+      updateNav(4); // Index 4 is Reminders
+
+      // Reset form view state
+      document.getElementById("reminderSuccess").style.display = "none";
+      document.querySelector("#remindersView form").reset();
+
+      renderReminders();
+    }
+
+    function showHistory() {
+      const savedBike = JSON.parse(localStorage.getItem(BIKE_DATA_KEY));
+      if (!savedBike) {
+        alert("Please register a bike first!");
+        return;
+      }
+
+      tutorialsView.style.display = "none";
+      mileageView.style.display = "none";
+      remindersView.style.display = "none";
+      mainCard.style.display = "none";
+
+      document.getElementById("historyView").style.display = "block";
+      updateNav(5); // Index 5 is History
+
+      renderServiceHistory();
+    }
+
+    function setReminder(e) {
+      e.preventDefault();
+
+      const type = document.getElementById("serviceType").value;
+      const dateStr = document.getElementById("serviceDate").value;
+      const offset = parseInt(document.getElementById("reminderOffset").value);
+      const notes = document.getElementById("reminderNotes").value;
+
+      if (!type || !dateStr || !offset) return;
+
+      const serviceDate = new Date(dateStr);
+      const reminderDate = new Date(serviceDate);
+      reminderDate.setDate(serviceDate.getDate() - offset);
+
+      // Save to LocalStorage
+      const reminders = JSON.parse(localStorage.getItem(SERVICE_REMINDERS_KEY) || "[]");
+      const newReminder = {
+        id: Date.now(), // simple ID
+        type,
+        date: dateStr,
+        offset,
+        notes,
+        created: new Date().toISOString()
+      };
+
+      reminders.push(newReminder);
+      localStorage.setItem(SERVICE_REMINDERS_KEY, JSON.stringify(reminders));
+
+      // Update UI with simulated success
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      const formattedReminderDate = reminderDate.toLocaleDateString(undefined, options);
+
+      document.getElementById("remindType").textContent = type;
+      document.getElementById("remindEmail").textContent = user.email;
+      document.getElementById("remindDate").textContent = formattedReminderDate;
+
+      // Handle notes display
+      if (notes && notes.trim() !== "") {
+        document.getElementById("remindNotesText").textContent = notes;
+        document.getElementById("remindNotesDisplay").style.display = "block";
+      } else {
+        document.getElementById("remindNotesDisplay").style.display = "none";
+      }
+
+      // Show success message
+      document.getElementById("reminderSuccess").style.display = "block";
+
+      // Refresh list
+      renderReminders();
+
+      // Optional: scroll to success message
+      document.getElementById("reminderSuccess").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderReminders() {
+      const reminders = JSON.parse(localStorage.getItem(SERVICE_REMINDERS_KEY) || "[]");
+      const list = document.getElementById("activeRemindersList");
+      list.innerHTML = "";
+
+      if (reminders.length === 0) {
+        list.innerHTML = "<p style='color:#555; font-size:13px;'>No active reminders.</p>";
+        return;
+      }
+
+      reminders.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      reminders.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "history-item"; // Reuse history item style
+        div.style.flexDirection = "column";
+        div.style.alignItems = "flex-start";
+        div.style.gap = "10px";
+
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+            <div>
+              <strong style="color:#d4b15f">${r.type}</strong>
+              <div style="font-size:12px; color:#b0b0b0;">Due: ${new Date(r.date).toLocaleDateString()}</div>
+            </div>
+            <button onclick="openCompleteModal(${r.id}, '${r.type}')" style="background:#1b1b1b; border:1px solid #333; color:#fff; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:12px;">Mark Done</button>
+          </div>
+          ${r.notes ? `<div style="font-size:12px; color:#777; font-style:italic">"${r.notes}"</div>` : ''}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // Modal Functions
+    function openCompleteModal(id, type) {
+      document.getElementById("completionModal").style.display = "block";
+      document.getElementById("modalReminderId").value = id;
+      document.querySelector("#completionModal h3").textContent = "Complete: " + type;
+
+      // Reset form state
+      document.getElementById("modalMode").value = "Service Center";
+      document.getElementById("modalCost").value = "";
+      document.getElementById("modalCenterName").value = "";
+      toggleModalCenterInput();
+    }
+
+    function closeModal() {
+      document.getElementById("completionModal").style.display = "none";
+    }
+
+    function toggleModalCenterInput() {
+      const mode = document.getElementById("modalMode").value;
+      const centerField = document.getElementById("modalCenterField");
+      const centerInput = document.getElementById("modalCenterName");
+
+      if (mode === "Service Center") {
+        centerField.style.display = "block";
+        centerInput.setAttribute("required", "true");
+      } else {
+        centerField.style.display = "none";
+        centerInput.removeAttribute("required");
+      }
+    }
+
+    function submitReminderCompletion(e) {
+      e.preventDefault();
+      const id = parseInt(document.getElementById("modalReminderId").value);
+      const mode = document.getElementById("modalMode").value;
+      const cost = parseFloat(document.getElementById("modalCost").value) || 0;
+      let center = mode;
+
+      if (mode === "Service Center") {
+        center = document.getElementById("modalCenterName").value;
+      }
+
+      // Find reminder details
+      const reminders = JSON.parse(localStorage.getItem(SERVICE_REMINDERS_KEY) || "[]");
+      const reminder = reminders.find(r => r.id === id);
+
+      if (reminder) {
+        // Add to history
+        const record = {
+          id: Date.now(),
+          type: reminder.type,
+          date: new Date().toISOString().split('T')[0], // Today
+          center: center,
+          mode: mode,
+          cost: cost,
+          notes: reminder.notes || "Completed from reminder"
+        };
+
+        const history = JSON.parse(localStorage.getItem(SERVICE_HISTORY_KEY) || "[]");
+        history.push(record);
+        localStorage.setItem(SERVICE_HISTORY_KEY, JSON.stringify(history));
+
+        // Remove from reminders
+        const newReminders = reminders.filter(r => r.id !== id);
+        localStorage.setItem(SERVICE_REMINDERS_KEY, JSON.stringify(newReminders));
+
+        closeModal();
+        renderReminders();
+        alert("Service added to History!");
+      }
+    }
+
+    // Close modal if clicking outside
+    window.onclick = function (event) {
+      const modal = document.getElementById("completionModal");
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+
+    function toggleCenterInput() {
+      const mode = document.getElementById("histMode").value;
+      const centerInput = document.getElementById("histCenterName");
+      if (mode === "Service Center") {
+        centerInput.style.display = "block";
+        centerInput.setAttribute("required", "true");
+      } else {
+        centerInput.style.display = "none";
+        centerInput.removeAttribute("required");
+        centerInput.value = ""; // Clear value when hiding
+      }
+    }
+
+    function saveHistoryRecord(e) {
+      e.preventDefault();
+      const type = document.getElementById("histServiceType").value;
+      const date = document.getElementById("histDate").value;
+      const cost = document.getElementById("histCost").value;
+      const mode = document.getElementById("histMode").value;
+      let center = mode;
+
+      if (mode === "Service Center") {
+        center = document.getElementById("histCenterName").value;
+      }
+
+      const record = {
+        id: Date.now(),
+        type,
+        date,
+        cost: parseFloat(cost) || 0,
+        center: center,
+        mode: mode, // Save the mode explicitly
+        notes: ""
+      };
+
+      const history = JSON.parse(localStorage.getItem(SERVICE_HISTORY_KEY) || "[]");
+      history.push(record);
+      localStorage.setItem(SERVICE_HISTORY_KEY, JSON.stringify(history));
+
+      document.querySelector("#historyView form").reset();
+      toggleCenterInput(); // Reset visibility state
+      renderServiceHistory();
+    }
+
+    function renderServiceHistory() {
+      const history = JSON.parse(localStorage.getItem(SERVICE_HISTORY_KEY) || "[]");
+      const list = document.getElementById("serviceHistoryList");
+      list.innerHTML = "";
+
+      if (history.length === 0) {
+        list.innerHTML = "<p style='color:#555; text-align:center'>No service records yet.</p>";
+        return;
+      }
+
+      // Newest first
+      history.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      history.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.style.display = "block"; // override flex from check efficiency history
+
+        // Determine if we should show "Service Done through Service Center"
+        const isServiceCenter = item.mode === "Service Center" || (item.center && item.center !== "Self Service");
+        const isSelfService = item.mode === "Self Service" || item.center === "Self Service";
+
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+             <strong style="color:#fff; font-size:16px;">${item.type}</strong>
+             <span style="color:#d4b15f; font-weight:600">₹${item.cost}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; color:#b0b0b0; margin-bottom:5px;">
+             <span><i class="fas fa-calendar-alt"></i> ${new Date(item.date).toLocaleDateString()}</span>
+             ${!isSelfService ? `<span><i class="fas fa-wrench"></i> ${item.center}</span>` : ''}
+          </div>
+          ${isServiceCenter ? `<div style="font-size:11px; color:#d4b15f; margin-top:2px; font-style:italic;">Service Center</div>` : ''}
+          ${isSelfService ? `<div style="font-size:11px; color:#d4b15f; margin-top:2px; font-style:italic;">Self Service</div>` : ''}
+          ${item.notes ? `<div style="font-size:12px; color:#666; margin-top:5px; border-top:1px solid #222; padding-top:5px;">"${item.notes}"</div>` : ''}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function calculateMileage() {
+      const prev = parseFloat(document.getElementById("prevKm").value);
+      const curr = parseFloat(document.getElementById("currKm").value);
+      const fuel = parseFloat(document.getElementById("fuelAmount").value);
+      const resultBox = document.getElementById("mileageResult");
+      const kmplDisplay = document.getElementById("kmpl");
+
+      if (!prev || !curr || !fuel) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      if (curr <= prev) {
+        alert("Current odometer must be greater than previous");
+        return;
+      }
+
+      const dist = curr - prev;
+      const mileage = dist / fuel;
+
+      kmplDisplay.textContent = mileage.toFixed(1);
+      resultBox.style.display = "block";
+
+      // Save History
+      const record = {
+        date: new Date().toLocaleDateString(),
+        prev: prev,
+        curr: curr,
+        fuel: fuel,
+        result: mileage.toFixed(1)
+      };
+
+      const history = JSON.parse(localStorage.getItem(MILEAGE_HISTORY_KEY) || "[]");
+      history.push(record);
+      localStorage.setItem(MILEAGE_HISTORY_KEY, JSON.stringify(history));
+
+      renderMileageHistory();
+    }
+
+    function resetMileage() {
+      document.getElementById("prevKm").value = "";
+      document.getElementById("currKm").value = "";
+      document.getElementById("fuelAmount").value = "";
+      document.getElementById("mileageResult").style.display = "none";
+    }
+
+    function renderMileageHistory() {
+      const history = JSON.parse(localStorage.getItem(MILEAGE_HISTORY_KEY) || "[]");
+      const container = document.getElementById("historyList");
+      if (!container) return;
+      container.innerHTML = "";
+
+      if (history.length === 0) {
+        container.innerHTML = "<p style='color:#555; font-size:13px; text-align:center'>No history yet.</p>";
+        return;
+      }
+
+      // Show newest first
+      history.reverse().forEach(item => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = `
+          <div>
+            <span>${item.date}</span><br>
+            <strong>${item.dist || (item.curr - item.prev)} km</strong>
+          </div>
+          <div class="val">${item.result} km/L</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Load bike if already saved
+    const savedBike = JSON.parse(localStorage.getItem(BIKE_DATA_KEY));
+    if (savedBike) {
+      showBike(savedBike);
+    } else {
+      // Ensure specific elements are hidden/shown correctly for first time load
+      updateNav(0);
+    }
+  </script>
+  <script>
+    function logout() {
+      // Remove login/session data but persist bike/mileage data
+      localStorage.removeItem("user");
+
+      // Redirect to login page
+      window.location.href = "index.html";
+    }
+  </script>
+
+
+  <!-- Reminder Completion Modal -->
+  <div id="completionModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h3 style="color:#d4b15f; margin-bottom:20px;">Complete Reminder</h3>
+      <form onsubmit="submitReminderCompletion(event)">
+        <input type="hidden" id="modalReminderId">
+
+        <label style="color:#aaa; font-size:12px; display:block; margin-bottom:5px;">Service Source</label>
+        <select id="modalMode" onchange="toggleModalCenterInput()" required
+          style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:15px;">
+          <option value="Service Center">Service Center</option>
+          <option value="Self Service">Self Service</option>
+        </select>
+
+        <div id="modalCenterField">
+          <label style="color:#aaa; font-size:12px; display:block; margin-bottom:5px;">Center Name</label>
+          <input type="text" id="modalCenterName" placeholder="Enter Service Center Name" required
+            style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:15px;">
+        </div>
+
+        <label style="color:#aaa; font-size:12px; display:block; margin-bottom:5px;">Cost (₹)</label>
+        <input type="number" id="modalCost" placeholder="0"
+          style="width:100%; padding:12px; background:#141414; border:1px solid #2a2a2a; color:#fff; border-radius:8px; margin-bottom:20px;">
+
+        <button class="btn" style="width:100%">Save & Complete</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+
+</html>

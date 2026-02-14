@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>RE Service Hub | Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1c1c1c, #0a0a0a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(180deg, #161616, #0f0f0f);
+      padding: 40px 35px;
+      border-radius: 14px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      font-weight: 600;
+      color: #d4b15f;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #b0b0b0;
+      margin-bottom: 28px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      transform: translateY(-50%);
+      color: #9c9c9c;
+      font-size: 14px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 45px 14px 42px;
+      border-radius: 8px;
+      border: 1px solid #2a2a2a;
+      background: #141414;
+      color: #fff;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: #d4b15f;
+    }
+
+    .input-group .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      left: auto;
+      transform: translateY(-50%);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      z-index: 2;
+    }
+
+    /* Hide default browser password toggle */
+    input::-ms-reveal,
+    input::-ms-clear {
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #d4b15f;
+      color: #000;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #c7a44f;
+    }
+
+    .login-link {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    .login-link a {
+      color: #d4b15f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="register-container">
+    <div class="brand">
+      <i class="fas fa-wrench"></i>
+      RE SERVICE HUB
+    </div>
+
+    <h1>Create Account</h1>
+    <p class="subtitle">Register to manage your bike services</p>
+
+    <form onsubmit="registerUser(event)">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="Full Name" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Email Address" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" placeholder="Mobile Number" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Password" required>
+        <i class="fas fa-eye toggle-password" onclick="togglePassword(this)"></i>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Confirm Password" required>
+        <i class="fas fa-eye toggle-password" onclick="togglePassword(this)"></i>
+      </div>
+
+      <button class="btn" type="submit">Register</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="index.html">Login</a>
+    </div>
+  </div>
+
+  <script>
+    function registerUser(e) {
+      e.preventDefault();
+
+      const password = document.querySelector('input[placeholder="Password"]').value;
+      const confirmPassword = document.querySelector('input[placeholder="Confirm Password"]').value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      const user = {
+        name: document.querySelector('input[placeholder="Full Name"]').value,
+        email: document.querySelector('input[placeholder="Email Address"]').value,
+        password: password
+      };
+
+      localStorage.setItem("user", JSON.stringify(user));
+
+      alert("Registration Successful. Please Login.");
+
+      // Redirect to login page
+      window.location.href = "index.html";
+    }
+  </script>
+  <script>
+    function togglePassword(icon) {
+      const input = icon.previousElementSibling;
+
+      // Handle case where input might not be direct previous sibling (though it is here)
+      // Ensure we target the input in the same group
+      const group = icon.closest('.input-group');
+      const passwordInput = group.querySelector('input');
+
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        passwordInput.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+  </script>
+
+
+</body>
+
+</html>
